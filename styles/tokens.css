@@ -65,7 +65,9 @@
 
   /* ── Tipografía · Familias ───────────────────────────── */
   --ev-font-body: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --ev-font-mono: 'JetBrains Mono', 'SF Mono', ui-monospace, monospace;
+  /* Alineado con el design system: usar Poppins también en etiquetas/cifras
+     para que no dependa del monospace del SO (JetBrains Mono no estaba cargada). */
+  --ev-font-mono: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
   /* ── Tipografía · Escala fluida ──────────────────────── */
   --ev-fs-xs:      clamp(0.625rem, 0.5vw,   0.75rem);     /* labels, eyebrows */
@@ -95,7 +97,7 @@
   --ev-s-7:   48px;
   --ev-s-8:   64px;
   --ev-s-9:   96px;
-  --ev-s-10:  130px;   /* padding vertical de sección landing */
+  --ev-s-10:  96px;    /* padding vertical de sección landing (antes 130) */
 
   /* ── Layout ──────────────────────────────────────────── */
   --ev-container:  1280px;
@@ -135,15 +137,15 @@
 
 /* Acento unificado: mint verde de marca para landing y demos. */
 body.ev-landing {
-  --ev-accent:       #4ECC68;
-  --ev-accent-deep:  #2EAA4D;
+  --ev-accent:       #005C35;
+  --ev-accent-deep:  #003347;
   background: var(--ev-bg);
   color: var(--ev-ink);
 }
 
 body.ev-demo {
-  --ev-accent:       #4ECC68;
-  --ev-accent-deep:  #2EAA4D;
+  --ev-accent:       #005C35;
+  --ev-accent-deep:  #003347;
   background: var(--ev-bg-app);
   color: var(--ev-ink);
 }
@@ -170,6 +172,17 @@ body.ev-theme-bright {
 }
 
 /* Variantes de acento para el panel de tweaks de la landing. */
-body[data-accent="cyan"]  { --ev-accent: #00C6DF; --ev-accent-deep: #00A2B8; }
-body[data-accent="green"] { --ev-accent: #35C878; --ev-accent-deep: #289959; }
-body[data-accent="amber"] { --ev-accent: #E8A34D; --ev-accent-deep: #B8801E; }
+/* Tokens de acento: #005C35 cumple AAA sobre blanco (8,1:1). Para fondos
+   oscuros, los componentes usan var(--ev-mint) #68FFB7 explícitamente. */
+/* Sobre fondos navy el acento pasa a menta #68FFB7 (13:1); #005C35 ahí mide 2:1.
+   --dia-color se redefine porque los estudios lo derivan de --ev-accent en body. */
+.ev-hero, .ev-impact, .ev-next, .ev-section--dark, .ev-epsa__left,
+.hero, .an-hero, .an01-hero, .cs-hero, .cs-cta, .dm-hero {
+  --ev-accent: var(--ev-mint);
+  --ev-accent-deep: var(--ev-mint);
+  --dia-color: var(--ev-mint);
+}
+
+body[data-accent="cyan"]  { --ev-accent: #005C35; --ev-accent-deep: #003347; }
+body[data-accent="green"] { --ev-accent: #005C35; --ev-accent-deep: #003347; }
+body[data-accent="amber"] { --ev-accent: #8B5A00; --ev-accent-deep: #6B4400; }

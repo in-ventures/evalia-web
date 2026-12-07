@@ -40,6 +40,14 @@ h1, h2, h3, h4 {
   text-wrap: balance;
 }
 
+/* H2 unificado para la landing (antes convivían 4 estilos: 24/700, 40/500,
+   40/300 y 56/600). El Word pide un solo estilo ~40 px / 600. */
+body.ev-landing h2 {
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
 /* Énfasis en acento: <h2>Texto <em>acento.</em></h2> */
 h1 em, h2 em, h3 em, h4 em {
   font-style: normal;
@@ -90,14 +98,17 @@ h1 em, h2 em, h3 em, h4 em {
 .ev-section--dark .ev-sec-label       { color: rgba(255,255,255,0.6); }
 .ev-section--dark .ev-sec-label .n    { color: #fff; }
 .ev-section--dark .ev-sec-label .line { background: rgba(255,255,255,0.3); }
+/* #005C35 sobre #002132 mide 2,04:1. Sobre oscuro usamos menta (13,1:1). */
+.ev-section--dark .ev-sec-label .label { color: var(--ev-mint); }
+.ev-section--dark h2 em { color: var(--ev-mint); }
 
 /* ── Lede (párrafo introductorio bajo el h2) ───────────── */
 .ev-lede {
-  font-size: 15px;
-  font-weight: 300;
-  line-height: 1.65;
+  font-size: 17px;         /* era 15px — igual al sub del hero */
+  font-weight: 400;        /* era 300 — más presencia */
+  line-height: 1.6;
   color: var(--ev-muted);
-  max-width: 560px;
+  max-width: none;         /* era 560px — usa el ancho del contenedor */
   margin-top: 22px;
 }
 .ev-lede strong { color: var(--ev-navy-900); font-weight: 500; }

@@ -22,7 +22,7 @@
 .ev-btn:hover .ev-btn__arrow { transform: translateX(4px); }
 
 .ev-btn--primary {
-  background: var(--ev-accent);
+  background: var(--ev-mint);
   color: var(--ev-navy-900);
 }
 .ev-btn--primary:hover { background: #fff; transform: translateY(-1px); }

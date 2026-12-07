@@ -126,7 +126,7 @@
   background: var(--ev-accent);
 }
 .ev-hero__eyebrow em {
-  color: var(--ev-accent);
+  color: var(--ev-mint);
   font-style: normal;
   font-weight: 500;
 }
@@ -142,7 +142,11 @@
 }
 .ev-hero__title em {
   font-style: normal;
-  color: var(--ev-accent);
+  /* Palabra destacada sobre fondo oscuro: gradiente cian → menta. */
+  background: linear-gradient(90deg, var(--ev-cyan), var(--ev-mint));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
   font-weight: 300;
 }
 .ev-hero__sub {
@@ -210,7 +214,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #2EAA4D;
+  color: var(--ev-success); /* #005C35 AAA sobre verde pálido */
   background: #DFF7E7;
   border-radius: 10px;
   transition: background var(--ev-dur) var(--ev-ease);
@@ -236,7 +240,7 @@
 .ev-intro__h2 {
   font-size: clamp(28px, 3vw, 40px);
   color: var(--ev-navy-900);
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.2;
   letter-spacing: -0.6px;
   margin: 0;
@@ -387,7 +391,7 @@
   font-family: var(--ev-font-mono);
   font-size: 64px;
   font-weight: 600;
-  color: #4ECC68;
+  color: var(--ev-mint); /* sección navy: menta 13:1 */
   letter-spacing: -2px;
   line-height: 1;
   margin-bottom: 24px;
@@ -985,7 +989,8 @@
 .ev-epsa__left .ev-sec-label       { color: rgba(255,255,255,0.65); }
 .ev-epsa__left .ev-sec-label .n    { color: #fff; }
 .ev-epsa__left .ev-sec-label .line { background: rgba(255,255,255,0.3); }
-.ev-epsa__left h2 { color: #fff; font-weight: 300; margin-bottom: 28px; }
+.ev-epsa__left .ev-sec-label .label { color: var(--ev-mint); }
+.ev-epsa__left h2 { color: #fff; margin-bottom: 28px; }
 .ev-epsa__meta {
   font-size: 13px;
   color: rgba(255,255,255,0.75);
@@ -1112,7 +1117,7 @@
 }
 .ev-chip--tool {
   background: rgba(78, 204, 104, 0.10);
-  color: #2EAA4D;
+  color: var(--ev-success); /* #005C35 AAA */
   border: 1px solid rgba(78, 204, 104, 0.30);
 }
 .ev-chip--meta {
@@ -1447,7 +1452,11 @@ a.ev-analysis--linked:hover h3 { color: var(--ev-accent); }
 .ev-next .ev-sec-label       { color: rgba(255,255,255,0.6); }
 .ev-next .ev-sec-label .n    { color: #fff; }
 .ev-next .ev-sec-label .line { background: rgba(255,255,255,0.3); }
+.ev-next .ev-sec-label .label { color: var(--ev-mint); }
 .ev-next h2 { color: #fff; margin-bottom: 48px; max-width: 980px; }
+/* Palabra destacada sobre navy: menta (13:1), no el verde #005C35 de fondos claros. */
+.ev-next h2 em { color: var(--ev-mint); }
+/* Cierre: el H2 final hereda el estilo unificado de body.ev-landing h2. */
 
 .ev-contact {
   max-width: 720px;
@@ -1474,9 +1483,9 @@ a.ev-analysis--linked:hover h3 { color: var(--ev-accent); }
   letter-spacing: -0.6px;
   transition: color var(--ev-dur-fast) var(--ev-ease);
 }
-.ev-contact__email:hover { color: var(--ev-accent); }
+.ev-contact__email:hover { color: var(--ev-mint); }
 .ev-contact__email .arr {
-  color: var(--ev-accent);
+  color: var(--ev-mint);
   transition: transform var(--ev-dur-fast) var(--ev-ease);
 }
 .ev-contact__email:hover .arr { transform: translateX(4px); }
@@ -1544,8 +1553,8 @@ a.ev-analysis--linked:hover h3 { color: var(--ev-accent); }
 
 /* ── FLOW INTERACTIVO (Evaluación ambiental) ───────────── */
 :root {
-  --ev-role-titular: #4ECC68;
-  --ev-role-titular-soft: rgba(78, 204, 104, 0.12);
+  --ev-role-titular: #005C35;            /* AAA sobre blanco (8,1:1) */
+  --ev-role-titular-soft: rgba(0, 92, 53, 0.12);
   --ev-role-sea: var(--ev-navy-900);
   --ev-role-sea-soft: rgba(0, 33, 50, 0.08);
   --ev-role-oaeca: #6B5BEF;
@@ -1826,6 +1835,8 @@ a.ev-analysis--linked:hover h3 { color: var(--ev-accent); }
   outline: 2px solid var(--ev-role-titular);
   outline-offset: -2px;
 }
+/* Títulos siempre en 2 líneas: el ancho máximo obliga a cortar los cortos,
+   text-wrap: balance reparte el texto y min-height alinea las descripciones. */
 .ev-tool-card__title {
   font-size: 22px;
   font-weight: 500;
@@ -1833,6 +1844,13 @@ a.ev-analysis--linked:hover h3 { color: var(--ev-accent); }
   letter-spacing: -0.3px;
   margin-bottom: 14px;
   line-height: 1.3;
+  max-width: 15em;
+  min-height: 2.6em;
+  text-wrap: balance;
+}
+/* Con 3 tarjetas por fila (Adenda) el título más largo necesita 19 px para caber en 2 líneas. */
+.ev-flow__tools-grid:has(> .ev-tool-card:nth-child(3)) .ev-tool-card__title {
+  font-size: 19px;
 }
 .ev-tool-card__body {
   font-size: 14px;
@@ -2189,7 +2207,9 @@ a.ev-analysis--linked:hover h3 { color: var(--ev-accent); }
 }
 
 /* ── RESPONSIVE ────────────────────────────────────────── */
-@media (max-width: 960px) {
+/* El menú desktop no cabe entre 960 y 1280px y se partía en varias líneas.
+   Subimos el umbral: el hamburguesa aparece desde ~1300px. */
+@media (max-width: 1300px) {
   .ev-site-nav { padding-left: 24px; padding-right: 24px; }
   /* Mostrar hamburguesa, ocultar nav-right desktop */
   .ev-site-nav__right { display: none; }
@@ -2599,12 +2619,7 @@ a.ev-analysis--linked:hover h3 { color: var(--ev-accent); }
    Mismo lenguaje visual que ev-guarantees / ev-impact (tokens
    existentes, tipografía Poppins, navy/accent del sistema).
    ============================================================ */
-.ev-why .ev-sec-head { max-width: 760px; }
 .ev-why .ev-sec-head h2 {
-  font-size: clamp(28px, 3.6vw, 40px);
-  font-weight: 300;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
   margin-top: 18px;
 }
 
@@ -2683,7 +2698,6 @@ a.ev-analysis--linked:hover h3 { color: var(--ev-accent); }
   font-weight: 500;
   letter-spacing: -0.01em;
   color: var(--ev-navy-900);
-  max-width: 38ch;
 }
 
 /* Grid de 4 razones */
