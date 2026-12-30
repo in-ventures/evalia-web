@@ -42,7 +42,7 @@ export const POR_QUE_EVALIA_HTML = `
           <h3>Cruce exhaustivo sobre el expediente</h3>
           <ul>
             <li>Miles de páginas, tablas y anexos heterogéneos</li>
-            <li>Detectar <b>todas</b> las inconsistencias, no algunas</li>
+            <li>Comparar cada cifra contra <strong>todas</strong> sus apariciones</li>
             <li>Cada hallazgo trazable a su página y capítulo</li>
           </ul>
         </div>
